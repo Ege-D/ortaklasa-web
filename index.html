@@ -11,13 +11,23 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#e74214">
-    
+    <meta name="theme-color" content="#ad1125">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        /* Issue colours: for a new issue change --color-main and --color-accent (and the theme-color meta above);
+           the other shades below are derived from those two automatically */
+        :root {
+            --color-main: #ad1125;
+            --color-accent: #f28b2b;
+            --color-dark: color-mix(in srgb, var(--color-main) 65%, black);    /* sidebar, dividers, hover shadows */
+            --color-bg: color-mix(in srgb, var(--color-accent) 15%, white);    /* page background */
+            --color-light: color-mix(in srgb, var(--color-accent) 25%, white); /* light text on dark backgrounds */
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background-color: #dfedf8; }
-        header { background-color: #5ea2b7; padding: 0; display: flex; justify-content: center; align-items: center; width: 100%; }
+        body { font-family: Arial, sans-serif; background-color: var(--color-bg); }
+        header { background-color: var(--color-main); padding: 0; display: flex; justify-content: center; align-items: center; width: 100%; }
         .header-image { max-width: 1920px; width: auto; height: auto; max-height: 100px; object-fit: contain; display: block; }
         .main-content { max-width: 1200px; margin: 40px auto; padding: 20px; }
         .image-container { text-align: center; margin-bottom: 30px; }
@@ -31,52 +41,52 @@
         .twitter { background-color: #000000; }
 
         /* Purchase Locations Section */
-        .locations-section { margin-top: 50px; background: linear-gradient(135deg, #214f5f 0%, #5ea2b7 100%); border-radius: 16px; padding: 30px; box-shadow: 0 4px 15px rgba(231, 66, 20, 0.15); }
+        .locations-section { margin-top: 50px; background: linear-gradient(135deg, var(--color-main) 0%, var(--color-accent) 100%); border-radius: 16px; padding: 30px; box-shadow: 0 4px 15px color-mix(in srgb, var(--color-main) 25%, transparent); }
         .locations-title { text-align: center; color: #ffffff; font-size: 24px; font-weight: bold; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .locations-title i { font-size: 22px; }
         .locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
-        .location-card { background: white; border-radius: 10px; padding: 14px 16px; border-left: 4px solid #415461; box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .location-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px #225773; }
-        .city-name { color: #225773; font-weight: bold; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .location-card { background: white; border-radius: 10px; padding: 14px 16px; border-left: 4px solid var(--color-accent); box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .location-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--color-dark); }
+        .city-name { color: var(--color-main); font-weight: bold; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
         .city-name i { font-size: 12px; }
         .stores { color: #000000; font-size: 13px; line-height: 1.5; }
 
         /* Online Purchase Button */
-        .online-purchase { text-align: center; margin-top: 30px; padding-top: 25px; border-top: 2px dashed #225773; }
-        .online-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #70d4f2 0%, #b0cce2 100%); color: #225773; text-decoration: none; padding: 14px 28px; border-radius: 30px; font-size: 16px; font-weight: bold; transition: all 0.3s ease; box-shadow: 0 4px 15px #39393966; }
-        .online-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px #225773; }
+        .online-purchase { text-align: center; margin-top: 30px; padding-top: 25px; border-top: 2px dashed var(--color-dark); }
+        .online-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 50%, white) 0%, var(--color-bg) 100%); color: var(--color-main); text-decoration: none; padding: 14px 28px; border-radius: 30px; font-size: 16px; font-weight: bold; transition: all 0.3s ease; box-shadow: 0 4px 15px #39393966; }
+        .online-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px var(--color-dark); }
         .online-btn i { font-size: 18px; }
 
-        /* Previous Issues Sidebar */
+        /* Previous Issues Sidebar: a fixed full-height layer that page scrolling never moves.
+           On desktop the page is shifted right by its width so it doesn't cover anything. */
         :root { --sidebar-width: 220px; }
-        .layout { display: flex; align-items: flex-start; }
-        .layout > .main-content { flex: 1; min-width: 0; }
-        .sidebar-wrap { position: sticky; top: 0; flex-shrink: 0; width: var(--sidebar-width); height: 100vh; z-index: 20; transition: margin-left 0.3s ease; }
-        .archive-sidebar { height: 100%; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(180deg, #214f5f 0%, #2f6f84 100%); box-shadow: 2px 0 10px rgba(0,0,0,0.15); scrollbar-width: thin; scrollbar-color: #5ea2b7 transparent; }
-        .archive-title { position: sticky; top: 0; z-index: 1; background: #214f5f; color: #ffffff; font-size: 17px; padding: 18px 16px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 2px dashed #5ea2b7; }
+        body { padding-left: var(--sidebar-width); transition: padding-left 0.3s ease; }
+        html[data-sidebar="closed"] body { padding-left: 0; }
+        .sidebar-wrap { position: fixed; top: 0; left: 0; z-index: 100; width: var(--sidebar-width); height: 100vh; height: 100dvh; transition: transform 0.3s ease; }
+        html[data-sidebar="closed"] .sidebar-wrap { transform: translateX(-100%); }
+        .archive-sidebar { height: 100%; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-main) 100%); box-shadow: 2px 0 10px rgba(0,0,0,0.15); scrollbar-width: thin; scrollbar-color: var(--color-accent) transparent; }
+        .archive-title { position: sticky; top: 0; z-index: 1; background: var(--color-dark); color: #ffffff; font-size: 17px; padding: 18px 16px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 2px dashed var(--color-accent); }
         .archive-list { list-style: none; padding: 18px 22px 30px; display: flex; flex-direction: column; gap: 22px; }
         .archive-item { display: block; text-decoration: none; color: #ffffff; text-align: center; }
         .archive-item img { display: block; width: 100%; height: auto; aspect-ratio: 1131 / 1600; object-fit: cover; border-radius: 6px; background: rgba(255,255,255,0.1); box-shadow: 0 3px 8px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
         .archive-item:hover img, .archive-item:focus-visible img { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
-        .archive-item span { display: block; margin-top: 8px; font-size: 13px; font-weight: bold; color: #dfedf8; }
-        .sidebar-toggle { position: absolute; top: 16px; left: 100%; width: 34px; height: 44px; border: none; border-radius: 0 10px 10px 0; background: #214f5f; color: #ffffff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 6px rgba(0,0,0,0.2); transition: background-color 0.2s ease; }
-        .sidebar-toggle:hover { background: #2f6f84; }
+        .archive-item span { display: block; margin-top: 8px; font-size: 13px; font-weight: bold; color: var(--color-light); }
+        .sidebar-toggle { position: absolute; top: 16px; left: 100%; width: 34px; height: 44px; border: none; border-radius: 0 10px 10px 0; background: var(--color-dark); color: #ffffff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 6px rgba(0,0,0,0.2); transition: background-color 0.2s ease; }
+        .sidebar-toggle:hover { background: var(--color-main); }
         .sidebar-toggle i { transition: transform 0.3s ease; }
         .sidebar-toggle-label { display: none; }
-        html[data-sidebar="closed"] .sidebar-wrap { margin-left: calc(-1 * var(--sidebar-width)); }
         html[data-sidebar="closed"] .sidebar-toggle i { transform: rotate(180deg); }
         .sidebar-backdrop { display: none; }
 
         @media (max-width: 768px) {
-            /* On small screens the sidebar overlays the page and starts closed */
+            /* On small screens the sidebar covers the page instead of shifting it, and starts closed */
             :root { --sidebar-width: 180px; }
-            .sidebar-wrap { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; z-index: 100; margin-left: 0; transform: translateX(-100%); transition: transform 0.3s ease; }
-            html[data-sidebar="closed"] .sidebar-wrap { margin-left: 0; }
-            html[data-sidebar="open"] .sidebar-wrap { transform: none; }
+            body { padding-left: 0; }
+            html:not([data-sidebar="open"]) .sidebar-wrap { transform: translateX(-100%); }
             html:not([data-sidebar="open"]) .sidebar-toggle i { transform: rotate(180deg); }
             /* Bottom-left so it stays clear of the header logo; when closed it extends into a labelled pill */
             .sidebar-toggle { top: auto; bottom: 20px; }
-            html:not([data-sidebar="open"]) .sidebar-toggle { width: auto; height: 40px; padding: 0 14px; gap: 8px; border: 1px solid rgba(223, 237, 248, 0.6); border-left: none; border-radius: 0 20px 20px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.35); font-family: inherit; font-size: 14px; font-weight: bold; white-space: nowrap; }
+            html:not([data-sidebar="open"]) .sidebar-toggle { width: auto; height: 40px; padding: 0 14px; gap: 8px; border: 1px solid color-mix(in srgb, var(--color-light) 60%, transparent); border-left: none; border-radius: 0 20px 20px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.35); font-family: inherit; font-size: 14px; font-weight: bold; white-space: nowrap; }
             html:not([data-sidebar="open"]) .sidebar-toggle-label { display: inline; }
             html[data-sidebar="open"] .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.45); }
             .archive-list { padding: 16px 18px 26px; gap: 18px; }
@@ -123,6 +133,7 @@
                 <h2 class="archive-title"><i class="fas fa-book-open"></i> Önceki Sayılar</h2>
                 <!-- Newest first: when a new issue comes out, add the outgoing one at the top -->
                 <ul class="archive-list">
+                    <li><a href="https://haber.sol.org.tr/haber/ortaklasanin-13-sayisi-adaletsizlige-karsi-dunya-ayakta-bu-daha-baslangic-416181" target="_blank" rel="noopener" class="archive-item"><img src="images/ortaklasa-013-cover.jpeg" alt="Ortaklaşa Sayı 13 kapağı" loading="lazy" decoding="async"><span>Sayı 13 · Kasım 2026</span></a></li>
                     <li><a href="https://haber.sol.org.tr/ortaklasa/sayi-12/cozum-degil-suruklenme" target="_blank" rel="noopener" class="archive-item"><img src="images/ortaklasa-012-cover.jpeg" alt="Ortaklaşa Sayı 12 kapağı" loading="lazy" decoding="async"><span>Sayı 12 · Ekim 2026</span></a></li>
                     <li><a href="https://haber.sol.org.tr/haber/ortaklasa-dergisinin-11inci-sayisi-turkiyenin-yeni-duzeni-413749" target="_blank" rel="noopener" class="archive-item"><img src="images/ortaklasa-011-cover.png" alt="Ortaklaşa Sayı 11 kapağı" loading="lazy" decoding="async"><span>Sayı 11 · Eylül 2026</span></a></li>
                     <li><a href="https://haber.sol.org.tr/haber/ortaklasa-dergisinin-10uncu-sayisi-savas-412649" target="_blank" rel="noopener" class="archive-item"><img src="images/ortaklasa-010-cover.jpeg" alt="Ortaklaşa Sayı 10 kapağı" loading="lazy" decoding="async"><span>Sayı 10 · Ağustos 2026</span></a></li>
@@ -143,8 +154,8 @@
 
         <div class="main-content">
             <div class="image-container">
-                <a href="https://yazilama.com/kitap/ortaklasa-dergisi-sayi-13-kasim-2026/" target="_blank">
-                    <img src="images/ortaklasa-013-cover.jpeg" alt="Main Image" class="clickable-image">
+                <a href="#" target="_blank">
+                    <img src="images/ortaklasa-014-cover.png" alt="Main Image" class="clickable-image">
                 </a>
             </div>
 
@@ -215,7 +226,7 @@
                     </div>
                 </div>
                 <div class="online-purchase">
-                    <a href="https://yazilama.com/kitap/ortaklasa-dergisi-sayi-13-kasim-2026/" target="_blank" class="online-btn">
+                    <a href="#" target="_blank" class="online-btn">
                         <i class="fas fa-shopping-cart"></i> Online Satın Al
                     </a>
                 </div>
